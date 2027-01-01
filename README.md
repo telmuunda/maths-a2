@@ -1,6 +1,6 @@
 # Axiom Maths
 
-Practice for Cambridge International A Level Mathematics (9709), Papers 3 to 6. It is the maths version of
+Practice for Cambridge International A Level Mathematics (9709), Papers 1 to 6. It is the maths version of
 [Physics-A2-](https://github.com/telmuunda/Physics-A2-).
 
 - **Exam questions**: original questions with mark schemes. Typed answers are marked by what they mean, so `ln 9` and `2 ln 3` are the same.
@@ -29,5 +29,5 @@ Each push to `main` is tested, built and published to <https://telmuunda.github.
 
 ## Add a question
 
-Add an entry to `src/data/questionsPure.ts` or `src/data/questionsApplied.ts`. The types in `src/data/types.ts` and
+Add an entry to the file for its paper: `src/data/questionsPaper1.ts`, `questionsPaper2.ts`, `questionsPure.ts` (Paper 3) or `questionsApplied.ts` (Papers 4 to 6). The types in `src/data/types.ts` and
 `AnswerField` in `src/utils/marking.ts` explain each field. Then run `npm test`.

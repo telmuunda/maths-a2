@@ -90,7 +90,7 @@ export default function App() {
   const firstRender = useRef(true);
 
   useEffect(() => {
-    document.title = TITLES[section] ? `${TITLES[section]} | Axiom Maths` : 'Axiom: A2 Maths practice for Cambridge 9709';
+    document.title = TITLES[section] ? `${TITLES[section]} | Axiom Maths` : 'Axiom: A Level Maths practice for Cambridge 9709';
     setMenuOpen(false);
     if (firstRender.current) {
       firstRender.current = false;

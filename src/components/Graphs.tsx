@@ -2,6 +2,8 @@ import React, { lazy, Suspense } from 'react';
 import { PageHeader, Select } from './ui';
 
 const GRAPHS = [
+  { id: 'transformations', name: 'Transformations', View: lazy(() => import('./graphs/Transformations').then((m) => ({ default: m.Transformations }))) },
+  { id: 'trapezium', name: 'Trapezium rule', View: lazy(() => import('./graphs/Trapezium').then((m) => ({ default: m.Trapezium }))) },
   { id: 'modulus', name: 'Modulus', View: lazy(() => import('./graphs/Modulus').then((m) => ({ default: m.Modulus }))) },
   { id: 'harmonic', name: 'R cos(θ − α)', View: lazy(() => import('./graphs/Harmonic').then((m) => ({ default: m.Harmonic }))) },
   { id: 'iteration', name: 'Iteration', View: lazy(() => import('./graphs/Iteration').then((m) => ({ default: m.Iteration }))) },

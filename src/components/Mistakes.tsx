@@ -44,7 +44,7 @@ export const Mistakes: React.FC = () => {
     const query = search.trim().toLowerCase();
     return MISTAKES.filter(
       (m) =>
-        (!paper || m.paper === paper) &&
+        (!paper || m.paper === paper || m.also === paper) &&
         [m.title, m.topic, m.wrote, m.earns, m.reason].some((text) => text.toLowerCase().includes(query))
     );
   }, [paper, search]);
@@ -91,7 +91,7 @@ export const Mistakes: React.FC = () => {
               return (
                 <section key={number}>
                   <h2 className="border-b-2 border-ink pb-2 text-xl font-semibold tracking-tight">
-                    Paper {number}: {PAPERS[number]}
+                    {paper && number !== paper ? `Also in Paper ${number}` : `Paper ${number}: ${PAPERS[number]}`}
                   </h2>
                   <div className="divide-y divide-rule">
                     {[...new Set(items.map((m) => m.topic))].map((topic) => (

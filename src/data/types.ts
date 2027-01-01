@@ -1,8 +1,10 @@
 import type { AnswerField } from '../utils/marking.ts';
 
-export type Paper = 3 | 4 | 5 | 6;
+export type Paper = 1 | 2 | 3 | 4 | 5 | 6;
 
 export const PAPERS: Record<Paper, string> = {
+  1: 'Pure Mathematics 1',
+  2: 'Pure Mathematics 2',
   3: 'Pure Mathematics 3',
   4: 'Mechanics',
   5: 'Probability & Statistics 1',
