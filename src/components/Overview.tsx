@@ -11,6 +11,8 @@ const opening = QUESTIONS.find((q) => q.id === 'parts-area')!;
 
 /** Marks and time for each paper in the 9709 syllabus. */
 const DETAILS: Record<Paper, string> = {
+  1: '75 marks in 1 hour 50 minutes',
+  2: '50 marks in 1 hour 15 minutes',
   3: '75 marks in 1 hour 50 minutes',
   4: '50 marks in 1 hour 15 minutes',
   5: '50 marks in 1 hour 15 minutes',
@@ -22,7 +24,7 @@ const PRACTICE = [
   { href: '#/results', name: 'Results to know', about: `${RESULTS.length} results to write from memory, with the ones MF19 leaves out marked.` },
   { href: '#/integration', name: 'Integration methods', about: `${INTEGRALS.length} integrals. Choose the method first, then finish each one.` },
   { href: '#/tests', name: 'Hypothesis tests', about: `${TESTS.length} tests for Paper 6, one mark at a time.` },
-  { href: '#/graphs', name: 'Graphs', about: 'Move the numbers and watch iterations converge, loci form and lines miss each other.' },
+  { href: '#/graphs', name: 'Graphs', about: 'Move the numbers and watch curves stretch, iterations converge and loci form.' },
 ];
 
 const RULES = [
@@ -46,7 +48,7 @@ export const Overview: React.FC = () => (
   <div className="space-y-12">
     <div>
       <h1 className="max-w-[24ch] text-[clamp(2rem,1.4rem+2.4vw,3rem)] leading-[1.08] font-semibold tracking-tight">
-        Practise A2 Maths the way it is marked
+        Practise A Level Maths the way it is marked
       </h1>
       <p className="mt-3 max-w-[60ch] text-lg text-pencil">
         For Cambridge International A Level Mathematics (9709). Type your answer in any equivalent form, then see where
@@ -107,6 +109,9 @@ export const Overview: React.FC = () => (
             </li>
           ))}
         </ul>
+        <p className="border-t border-rule pt-4 text-pencil">
+          For the full A Level you take Papers 1, 3 and 5, and either Paper 4 or Paper 6. Paper 2 is for AS Level only.
+        </p>
       </section>
       <section>
         <h2 className="border-b-2 border-ink pb-2 text-xl font-semibold tracking-tight">Build the skills</h2>

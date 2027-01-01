@@ -19,12 +19,12 @@ const Entry: React.FC<{ formula: Formula }> = ({ formula }) => (
       </p>
     </div>
     <div className="min-w-0">
-      <div className="space-y-3 text-lg">
+      <div className="space-y-3 text-base sm:text-lg">
         {formula.equations.map((equation) => (
           <MathTex
             key={equation}
             math={`\\displaystyle ${equation}`}
-            className="block overflow-x-auto overflow-y-hidden py-1 whitespace-nowrap"
+            className="block overflow-x-auto overflow-y-hidden py-1 leading-loose [&_.base]:my-1"
           />
         ))}
       </div>
@@ -43,14 +43,14 @@ export const Formulae: React.FC = () => {
   const found = useMemo(() => {
     const query = search.trim().toLowerCase();
     return FORMULAE.filter(
-      (f) => (!paper || f.paper === paper) && (!unknownOnly || !f.given) && searchText(f).includes(query)
+      (f) => (!paper || f.paper === paper || f.also === paper) && (!unknownOnly || !f.given) && searchText(f).includes(query)
     );
   }, [paper, search, unknownOnly]);
 
   return (
     <div>
       <PageHeader title="Formulae">
-        {FORMULAE.length} entries for Papers 3 to 6. Each says whether it is printed in the formula list (MF19) or you
+        {FORMULAE.length} entries for Papers 1 to 6. Each says whether it is printed in the formula list (MF19) or you
         have to bring it with you. This is a selection, not the whole syllabus.
       </PageHeader>
       <div className="mb-5 space-y-3">
@@ -91,7 +91,7 @@ export const Formulae: React.FC = () => {
               return (
                 <section key={number}>
                   <h2 className="border-b-2 border-ink pb-2 text-lg font-semibold tracking-tight">
-                    Paper {number}: {PAPERS[number]}
+                    {paper && number !== paper ? `Also in Paper ${number}` : `Paper ${number}: ${PAPERS[number]}`}
                   </h2>
                   <div className="divide-y divide-rule">
                     {items.map((formula) => (
