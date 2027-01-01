@@ -21,6 +21,12 @@ npm run dev
 `npm run build` writes a static site to `dist/`, which works on any static host. `npm run lint` checks types, and `npm test`
 checks the marker and all the content.
 
+## Publish it
+
+Each push to `main` is tested, built and published to <https://telmuunda.github.io/maths-a2/> by
+`.github/workflows/pages.yml`. In the repository settings, the Pages source must be **GitHub Actions**. With
+**Deploy from a branch**, GitHub serves the unbuilt source and the page is blank.
+
 ## Add a question
 
 Add an entry to `src/data/questionsPure.ts` or `src/data/questionsApplied.ts`. The types in `src/data/types.ts` and
