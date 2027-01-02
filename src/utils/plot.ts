@@ -1,9 +1,13 @@
 import { useEffect, useRef } from 'react';
 import { CanvasView, drawLabel, INK, prepareCanvas, useFontsReady, useResizeCount } from './canvas';
+import { useTheme } from './theme';
 
 export type Point = [x: number, y: number];
 
-/** Runs `draw` whenever its dependencies, the fonts or the window size change. Returns the canvas ref. */
+/**
+ * Runs `draw` whenever its dependencies, the theme, the fonts or the window size change. Returns the canvas ref.
+ * A theme change also renders the caller again, so the INK swatches beside the drawing stay in step with it.
+ */
 export function useDrawing(
   width: number,
   height: number,
@@ -11,13 +15,14 @@ export function useDrawing(
   deps: React.DependencyList
 ) {
   const ref = useRef<HTMLCanvasElement>(null);
+  const theme = useTheme();
   const fonts = useFontsReady();
   const resized = useResizeCount();
   useEffect(() => {
     const view = prepareCanvas(ref.current, width, height);
     if (view) draw(view);
     // `draw` is new on every render. The caller lists what it reads.
-  }, [...deps, fonts, resized, width, height]);
+  }, [...deps, theme, fonts, resized, width, height]);
   return ref;
 }
 
